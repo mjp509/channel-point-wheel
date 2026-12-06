@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wheel setup</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Channel Point Wheel</h1>
+    <span id="status" class="pill">Loading…</span>
+  </header>
+
+  <main>
+    <p id="error" class="banner" hidden></p>
+
+    <section class="card" id="step-app">
+      <h2><span class="num">1</span> Make a Twitch app <span class="done-mark" hidden>✓</span></h2>
+      <div class="body">
+        <ol class="howto">
+          <li>Open the <a href="https://dev.twitch.tv/console/apps/create" target="_blank" rel="noopener">Twitch developer console</a> and log in with your streaming account.</li>
+          <li>Name it anything (e.g. <i>yourname-wheel</i>). OAuth Redirect URL: <code>https://localhost</code> (Twitch only needs it filled in). Category: <i>Application Integration</i>.</li>
+          <li>Client Type: <b>Public</b>. This matters, and it can't be changed later.</li>
+          <li>Click <b>Create</b>, open the app (<i>Manage</i>), and copy its <b>Client ID</b> here.</li>
+        </ol>
+        <form id="client-form" class="row">
+          <input id="client-id" placeholder="Paste your Client ID" autocomplete="off" spellcheck="false" aria-label="Twitch Client ID">
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="step-connect">
+      <h2><span class="num">2</span> Connect your channel <span class="done-mark" hidden>✓</span></h2>
+      <div class="body">
+        <div id="connect-idle">
+          <p>Log in with Twitch so the wheel can run your reward, give VIP, time people out and post the result in chat. You approve it on twitch.tv; the wheel never sees your password.</p>
+          <button id="connect">Connect with Twitch</button>
+        </div>
+        <div id="connect-pending" hidden>
+          <p>Go to <a id="activate-link" href="https://www.twitch.tv/activate" target="_blank" rel="noopener">twitch.tv/activate</a> and enter this code:</p>
+          <p class="code" id="code">…</p>
+          <p class="muted">Waiting for you to approve it…</p>
+        </div>
+        <div id="connect-done" hidden>
+          <p>Connected as <b id="login"></b>. <span id="reconnect-note" class="warn" hidden>The wheel needs a permission it doesn't have yet. Disconnect and connect again.</span></p>
+          <button id="disconnect" class="ghost">Disconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="step-reward">
+      <h2><span class="num">3</span> Pick the channel point reward <span class="done-mark" hidden>✓</span></h2>
+      <div class="body">
+        <p id="reward-current" hidden></p>
+        <p>Let the wheel make its own reward (it can then refund points if something goes wrong), or use one you already have. Channel points need Twitch Affiliate or Partner.</p>
+        <div class="row">
+          <button id="create-reward">Create "<span id="reward-title-preview">Spin the Wheel</span>"</button>
+        </div>
+        <div class="row">
+          <select id="reward-list" aria-label="Your existing rewards"><option value="">Or pick an existing reward…</option></select>
+          <button id="use-reward" class="ghost">Use this one</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="step-obs">
+      <h2><span class="num">4</span> Add it to OBS</h2>
+      <div class="body">
+        <p>In OBS, add a <b>Browser</b> source with this URL, width <b>800</b>, height <b>800</b>:</p>
+        <div class="row">
+          <input id="overlay-url" readonly aria-label="Overlay URL">
+          <button id="copy-url" class="ghost">Copy</button>
+        </div>
+        <p>The wheel stays invisible until someone spins. Try it (nobody gets timed out by a test):</p>
+        <div class="row">
+          <button id="test-win" class="ghost">Test a win</button>
+          <button id="test-lose" class="ghost">Test a loss</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <form id="settings" class="body grid">
+        <label>Chance to win VIP (%)<input name="winChance" type="number" min="0" max="100" step="0.5"></label>
+        <label>Timeout length (seconds)<input name="timeoutSeconds" type="number" min="1" max="1209600"></label>
+        <label>Spin time (seconds)<input name="spinSeconds" type="number" min="3" max="60"></label>
+        <label>Reward name<input name="reward.title" maxlength="45"></label>
+        <label>Reward cost (points)<input name="reward.cost" type="number" min="1"></label>
+        <label>Reward cooldown (seconds, 0 = none)<input name="reward.cooldownSeconds" type="number" min="0"></label>
+        <label>Win label on the wheel<input name="labels.win" maxlength="12"></label>
+        <label>Lose label on the wheel<input name="labels.lose" maxlength="12"></label>
+        <p class="wide muted">Pictures (optional): paste a <a href="https://7tv.app/emotes" target="_blank" rel="noopener">7TV</a> emote link to put it on the wheel, or leave it empty for the plain default. Emotes belong to whoever made them, so only use ones you're OK showing on stream.</p>
+        <label class="wide">Pointer in the middle<span class="pic"><input name="images.pointer" placeholder="https://7tv.app/emotes/…" spellcheck="false" autocomplete="off"><img class="thumb" data-for="pointer" alt=""></span></label>
+        <label class="wide">Picture on the VIP slice<span class="pic"><input name="images.win" placeholder="https://7tv.app/emotes/…" spellcheck="false" autocomplete="off"><img class="thumb" data-for="win" alt=""></span></label>
+        <label class="wide">Wheel background<span class="pic"><input name="images.background" placeholder="https://7tv.app/emotes/…" spellcheck="false" autocomplete="off"><img class="thumb" data-for="background" alt=""></span></label>
+        <p class="wide" id="pic-status" role="status" hidden></p>
+        <label class="wide">Chat message on a win<input name="messages.win" maxlength="400"></label>
+        <label class="wide">Chat message on a loss<input name="messages.lose" maxlength="400"></label>
+        <label class="wide">Chat message when a mod spins (mods can't be timed out or given VIP)<input name="messages.immune" maxlength="400"></label>
+        <label class="wide">Chat message if something fails<input name="messages.failed" maxlength="400"></label>
+        <p class="wide muted">In messages, <code>{user}</code> becomes the viewer's name and <code>{seconds}</code> the timeout length. Leave a message empty to post nothing.</p>
+        <div class="wide row"><button type="submit">Save settings</button><span id="saved" class="muted" hidden>Saved</span></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

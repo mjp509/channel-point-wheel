@@ -1,0 +1,25 @@
+# Your settings and Twitch login (created on first run, never commit these)
+settings.json
+.tokens.json
+.env
+config.json
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude
+nul

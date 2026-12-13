@@ -49,3 +49,4 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .pic { display: flex; gap: 8px; align-items: center; }
 .grid .pic input { flex: 1; min-width: 0; }
 .thumb { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; background: var(--line); flex: none; }
+.grid label input[type="color"] { height: 40px; padding: 4px; cursor: pointer; }

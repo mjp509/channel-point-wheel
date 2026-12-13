@@ -48,6 +48,7 @@ Change these any time on the setup page, under **Settings**:
 | Spin time | 14 seconds |
 | Reward name, cost and cooldown | Spin the Wheel, 5,000 points, no cooldown |
 | Labels on the wheel | VIP / BAN |
+| Wheel outline colour | Gold (colour picker) |
 | Chat messages for a win, a loss, a mod spinning, or a failure | Plain defaults. Use `{user}` for the viewer's name and `{seconds}` for the timeout length. |
 
 Settings are saved in `settings.json` in the wheel's folder.

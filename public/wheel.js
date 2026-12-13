@@ -81,7 +81,7 @@ function drawWheel() {
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, r, win.start, win.end);
     ctx.closePath();
-    ctx.fillStyle = '#FFD700';
+    ctx.fillStyle = (config.outlineColor || '#FFD700');
     ctx.fill();
     ctx.restore();
 
@@ -99,7 +99,7 @@ function drawWheel() {
     ctx.restore();
 
     // Slice borders
-    ctx.strokeStyle = '#FFD700';
+    ctx.strokeStyle = (config.outlineColor || '#FFD700');
     ctx.lineWidth = 3;
     for (const a of [win.start, win.end]) {
       ctx.beginPath();
@@ -122,7 +122,7 @@ function drawWheel() {
   // Outer ring
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, 2 * Math.PI);
-  ctx.strokeStyle = '#FFD700';
+  ctx.strokeStyle = (config.outlineColor || '#FFD700');
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.restore();

@@ -27,7 +27,7 @@ let lastError = '';
 const app = {
   log,
   settings: () => settings,
-  overlayConfig: () => ({ winChance: settings.winChance, labels: settings.labels, spinSeconds: settings.spinSeconds, images: settings.images }),
+  overlayConfig: () => ({ winChance: settings.winChance, labels: settings.labels, spinSeconds: settings.spinSeconds, images: settings.images, outlineColor: settings.outlineColor }),
 
   state() {
     const missing = twitch.connected ? SCOPES.filter(s => !(twitch.tokens.scopes || []).includes(s)) : [];
@@ -45,7 +45,7 @@ const app = {
       overlayUrl: `http://localhost:${settings.port}`,
       settings: {
         reward: settings.reward, winChance: settings.winChance, timeoutSeconds: settings.timeoutSeconds,
-        spinSeconds: settings.spinSeconds, labels: settings.labels, messages: settings.messages, images: settings.images,
+        spinSeconds: settings.spinSeconds, labels: settings.labels, messages: settings.messages, images: settings.images, outlineColor: settings.outlineColor,
       },
     };
   },

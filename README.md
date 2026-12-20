@@ -2,6 +2,8 @@
 
 *Take it, use it, just make it your own.*
 
+![The wheel on stream, with a small VIP slice and a big BAN slice](screenshot.png)
+
 A channel point wheel for your Twitch stream. A viewer redeems the reward, a wheel spins on screen in OBS, and they either **win VIP** or get **timed out**. You pick the odds, the timeout length and what it says in chat.
 
 - Setup takes about 5 minutes, all from a simple page in your browser. No coding.

@@ -2,7 +2,7 @@
 
 *Take it, use it, just make it your own.*
 
-![The wheel on stream, with a small VIP slice and a big BAN slice](screenshot.png)
+![A viewer redeems Spin the Wheel, the wheel lands on VIP, and chat says they won](screenshot.png)
 
 A channel point wheel for your Twitch stream. A viewer redeems the reward, a wheel spins on screen in OBS, and they either **win VIP** or get **timed out**. You pick the odds, the timeout length and what it says in chat.
 

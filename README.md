@@ -1,5 +1,23 @@
 # Channel Point Wheel
 
+<p>
+<img src="https://img.shields.io/github/stars/mjp509/channel-point-wheel?style=for-the-badge&label=stars&color=f47ee4&labelColor=1d181d&logo=github" alt="stars">
+<img src="https://img.shields.io/github/forks/mjp509/channel-point-wheel?style=for-the-badge&label=forks&color=f47ee4&labelColor=1d181d&logo=github" alt="forks">
+<img src="https://img.shields.io/github/last-commit/mjp509/channel-point-wheel?style=for-the-badge&label=last%20commit&color=f47ee4&labelColor=1d181d" alt="last commit">
+<img src="https://img.shields.io/github/license/mjp509/channel-point-wheel?style=for-the-badge&label=license&color=f47ee4&labelColor=1d181d" alt="license">
+</p>
+<p>
+<img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
+<img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+<img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
+<img src="https://img.shields.io/badge/Lua-000080?style=for-the-badge&logo=lua&logoColor=white" alt="Lua">
+<img src="https://img.shields.io/badge/Twitch%20EventSub-9146FF?style=for-the-badge&logo=twitch&logoColor=white" alt="Twitch EventSub">
+<img src="https://img.shields.io/badge/OBS%20Studio-302E31?style=for-the-badge&logo=obsstudio&logoColor=white" alt="OBS Studio">
+<img src="https://img.shields.io/badge/7TV-29B6F6?style=for-the-badge" alt="7TV">
+</p>
+
 *Take it, use it, just make it your own.*
 
 ![A viewer redeems Spin the Wheel, the wheel lands on VIP, and chat says they won](screenshot.png)

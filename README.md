@@ -5,6 +5,8 @@
 <img src="https://img.shields.io/github/forks/mjp509/channel-point-wheel?style=for-the-badge&label=forks&color=f47ee4&labelColor=1d181d&logo=github" alt="forks">
 <img src="https://img.shields.io/github/last-commit/mjp509/channel-point-wheel?style=for-the-badge&label=last%20commit&color=f47ee4&labelColor=1d181d" alt="last commit">
 <img src="https://img.shields.io/github/license/mjp509/channel-point-wheel?style=for-the-badge&label=license&color=f47ee4&labelColor=1d181d" alt="license">
+<img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjp509%2Fmjp509%2Fmain%2Fprofile%2Fbadges%2Fchannel-point-wheel-views.json&style=for-the-badge&cacheSeconds=3600" alt="views">
+<img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjp509%2Fmjp509%2Fmain%2Fprofile%2Fbadges%2Fchannel-point-wheel-clones.json&style=for-the-badge&cacheSeconds=3600" alt="clones">
 </p>
 <p>
 <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">

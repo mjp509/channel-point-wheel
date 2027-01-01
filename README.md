@@ -131,3 +131,5 @@ Inspired by the channel point wheel BoCentury made for Dizzy's stream. Built fro
 The one exception is the tab icon (`public/favicon.png` and `public/favicon.ico`): it's a picture of itsmotch and isn't covered by the MIT license. Swap in your own if you share your version.
 
 Not affiliated with or endorsed by Twitch. Twitch is a trademark of Twitch Interactive, Inc.
+
+Made by [itsmotch](https://twitch.tv/itsmotch). More stream tools at [itsmotch.com](https://itsmotch.com).
